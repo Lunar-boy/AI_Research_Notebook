@@ -36,7 +36,7 @@ To continue with Mamba-3, start with [Mamba-3 preliminaries](AI_Arch/Mamba3/%E9%
 
 ### B. Efficient LLM training and serving
 
-- [From GEMM to collective communication](AI_infra/%E4%BB%8E%E9%80%9A%E7%94%A8%E7%9F%A9%E9%98%B5%E4%B9%98%E6%B3%95%E5%88%B0%E9%9B%86%E5%90%88%E9%80%9A%E4%BF%A1%E7%AE%97%E5%AD%90.md) — linear algebra kernels, communication primitives, and their costs.
+- [From GEMM to collective communication](从通用矩阵乘法到集合通信算子.md) — linear algebra kernels, communication primitives, and their costs.
 - [Megatron-LM](Pre_training/Megatron-LM%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0.md) — tensor/model parallelism for large-scale Transformer training.
 - [vLLM / PagedAttention](llm_infra/vLLM%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0.md) — PagedAttention, memory fragmentation, and KV-cache management.
 - [SGLang / RadixAttention](llm_infra/SGLang%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0.md) — LLM programming/runtime abstractions, RadixAttention, and scheduling.
