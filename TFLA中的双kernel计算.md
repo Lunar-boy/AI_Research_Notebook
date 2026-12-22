@@ -1,4 +1,4 @@
-在 **TFLA (Tiled Flash Linear Attention)** 的 GPU kernel中，**所有按块（Chunk）和按子块（Tile）拆开的局部计算，全都在 SRAM（片上共享内存/寄存器）里完成**；只有极少数跨块的中间状态（State）才会写回 HBM。TFLA 把**最吃显存带宽的中间矩阵**（如门控矩阵 $D^{(k)}$、局部注意力得分矩阵 $Q^{(k)} (K^{(k)})^\top$、以及它们和 $V^{(k)}$ 相乘前的权重矩阵）全部锁死在了 **SRAM / 寄存器** 里；HBM 里只流转原始输入 $(Q, K, V, \text{gates})$、最终输出 $H$、以及每块一个的固定大小隐状态。
+在 **TFLA (Tiled Flash Linear Attention)** 的 GPU kernel中，**所有按块（Chunk）和按子块（Tile）拆开的局部计算（最吃显存带宽的中间矩阵（如门控矩阵 $D^{(k)}$、局部注意力得分矩阵 $Q^{(k)} (K^{(k)})^\top$、以及它们和 $V^{(k)}$ 相乘前的权重矩阵）），全都在 SRAM（片上共享内存/寄存器）里完成**；HBM 里只流转原始输入 $(Q, K, V, \text{gates})$、最终输出 $H$、以及每块一个的固定大小隐状态。
 
 # 阶段一：循环更新隐状态（Recurrent Kernel / State Passing）
 
@@ -19,7 +19,6 @@
 
 拿到所有块的起始状态 $C_0, C_1, \dots, C_{N-1}$ 后，这一步就可以在所有块 $k = 1 \dots N$ 上**完全并行**地跑，每个 Thread Block（Streaming Multiprocessor）负责一个块。
 
-  
 
 对于第 $k$ 个块，**以下所有计算全部在同一个 Kernel 的 SRAM 里一气呵成，中间结果绝不落盘到 HBM**：
 
